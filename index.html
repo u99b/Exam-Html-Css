@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>City Library</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            line-height: 1.6;
+        }
+
+        nav {
+            background-color: #3d4f5c;
+            padding: 16px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        nav h1 {
+            color: white;
+            font-size: 19px;
+            font-weight: normal;
+            margin-right: auto;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 32px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #c5d0d8;
+            text-decoration: none;
+            font-size: 15px;
+            white-space: nowrap;
+        }
+
+        nav a:hover {
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 12px 16px;
+            }
+
+            nav h1 {
+                font-size: 18px;
+                margin-bottom: 0;
+            }
+
+            nav ul {
+                gap: 20px;
+                font-size: 14px;
+            }
+
+            nav a {
+                font-size: 14px;
+            }
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #5d7280 0%, #7a8c9a 100%);
+            color: white;
+            text-align: center;
+            padding: 64px 32px;
+        }
+
+        .hero h2 {
+            font-size: 32px;
+            margin-bottom: 16px;
+            font-weight: 500;
+        }
+
+        .hero p {
+            font-size: 17px;
+            margin-bottom: 32px;
+            color: #e8eef2;
+        }
+
+        .btn {
+            background-color: #1a2530;
+            color: white;
+            padding: 12px 28px;
+            border: none;
+            border-radius: 4px;
+            font-size: 15px;
+            cursor: pointer;
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background-color: #0f1920;
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                padding: 48px 20px;
+            }
+
+            .hero h2 {
+                font-size: 28px;
+            }
+
+            .hero p {
+                font-size: 16px;
+                margin-bottom: 24px;
+            }
+        }
+
+        .section {
+            padding: 48px 32px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .section-alt {
+            background-color: #d4dde4;
+        }
+
+        h3 {
+            font-size: 26px;
+            margin-bottom: 32px;
+            text-align: left;
+            color: #1a2530;
+            font-weight: 500;
+        }
+
+        h3.centered {
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .section {
+                padding: 32px 20px;
+            }
+
+            h3 {
+                font-size: 24px;
+                margin-bottom: 24px;
+            }
+        }
+
+        table {
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            border-collapse: collapse;
+            background-color: white;
+        }
+
+        thead {
+            background-color: #3d4f5c;
+            color: white;
+        }
+
+        th, td {
+            padding: 16px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        th {
+            font-weight: 500;
+        }
+
+        tbody tr:hover {
+            background-color: #f5f5f5;
+        }
+
+        @media (max-width: 768px) {
+            table {
+                font-size: 14px;
+            }
+
+            th, td {
+                padding: 12px 10px;
+            }
+        }
+
+        .about-content {
+            display: flex;
+            gap: 32px;
+            align-items: flex-start;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .about-image {
+            flex-shrink: 0;
+        }
+
+        .about-image img {
+            width: 180px;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        .about-text h4 {
+            font-size: 21px;
+            margin-bottom: 16px;
+            color: #1a2530;
+            font-weight: 500;
+        }
+
+        .about-text p {
+            color: #3d4f5c;
+            margin-bottom: 13px;
+            line-height: 1.7;
+        }
+
+        @media (max-width: 768px) {
+            .about-content {
+                flex-direction: column;
+                gap: 20px;
+                align-items: center;
+                text-align: center;
+            }
+
+            .about-image img {
+                width: 150px;
+                height: 150px;
+            }
+
+            .about-text h4 {
+                font-size: 19px;
+            }
+
+            .about-text p {
+                font-size: 15px;
+            }
+        }
+
+        .service-card {
+            background-color: white;
+            padding: 24px;
+            margin-bottom: 19px;
+            border-radius: 4px;
+            border-left: 3px solid #3d4f5c;
+        }
+
+        .service-card h4 {
+            font-size: 18px;
+            margin-bottom: 8px;
+            color: #1a2530;
+            font-weight: 600;
+        }
+
+        .service-card p {
+            color: #555;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .services-container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 768px) {
+            .service-card {
+                padding: 18px;
+            }
+
+            .service-card h4 {
+                font-size: 17px;
+            }
+
+            .service-card p {
+                font-size: 14px;
+            }
+        }
+
+        .contact-form {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #1a2530;
+            font-weight: 500;
+        }
+
+        input[type="text"],
+        input[type="email"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 15px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #3d4f5c;
+        }
+
+        @media (max-width: 768px) {
+            .contact-form {
+                max-width: 100%;
+            }
+
+            input[type="text"],
+            input[type="email"] {
+                font-size: 16px;
+            }
+        }
+
+        footer {
+            background-color: #1a2530;
+            color: white;
+            text-align: center;
+            padding: 32px;
+        }
+
+        footer h3 {
+            color: white;
+            font-size: 21px;
+            margin-bottom: 8px;
+        }
+
+        footer p {
+            color: #a8b5c0;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            footer {
+                padding: 24px 20px;
+            }
+
+            footer h3 {
+                font-size: 19px;
+            }
+
+            footer p {
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <h1>City Library</h1>
+        <ul>
+            <li><a href="#hours">Hours</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <h2>Welcome to City Library</h2>
+        <p>Borrow books, study in peace, and join free activities. Open to everyone.</p>
+        <a href="#contact" class="btn">Get a card</a>
+    </section>
+
+    <section class="section" id="hours">
+        <h3>Opening hours</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Day</th>
+                    <th>Hours</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Monday – Friday</td>
+                    <td>9h – 18h</td>
+                </tr>
+                <tr>
+                    <td>Saturday</td>
+                    <td>10h – 16h</td>
+                </tr>
+                <tr>
+                    <td>Sunday</td>
+                    <td>Closed</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section class="section section-alt" id="about">
+        <h3 class="centered">About us</h3>
+        <div class="about-content">
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?w=400&h=500&fit=crop" alt="Library books">
+            </div>
+            <div class="about-text">
+                <h4>About us</h4>
+                <p>City Library has thousands of books for adults and children. You can read here or take books home with a free card.</p>
+                <p>We have quiet study rooms and computers. Every month we run workshops and story time for kids.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-alt" id="services">
+        <h3 class="centered">Our services</h3>
+        <div class="services-container">
+            <div class="service-card">
+                <h4>Borrow books</h4>
+                <p>Get a free card and borrow up to 10 books for 3 weeks. Renew online or at the desk.</p>
+            </div>
+            <div class="service-card">
+                <h4>Study room</h4>
+                <p>Quiet space with tables and Wi-Fi. Ideal for students and people working from home.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="contact">
+        <h3 class="centered">Contact us</h3>
+        <form class="contact-form">
+            <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <button type="submit" class="btn">Send</button>
+        </form>
+    </section>
+
+    <footer>
+        <h3>City Library</h3>
+        <p>Free for all. © 2025 City Library</p>
+    </footer>
+</body>
+</html>
